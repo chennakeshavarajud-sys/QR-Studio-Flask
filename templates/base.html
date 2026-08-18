@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% block title %}QR Nexus{% endblock %}
+    </title>
+
+
+    <style>
+
+        /* =========================================================
+           GLOBAL RESET
+        ========================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+            font-family:
+                Inter,
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f7f9fc,
+                    #eef3ff
+                );
+
+            color: #172033;
+
+            min-height: 100vh;
+        }
+
+
+        button,
+        input,
+        textarea,
+        select {
+            font-family: inherit;
+        }
+
+
+        /* =========================================================
+           NAVBAR
+        ========================================================= */
+
+        .navbar {
+            min-height: 72px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.96
+                );
+
+            backdrop-filter: blur(12px);
+
+            border-bottom:
+                1px solid #e7eaf0;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+        }
+
+
+        .logo {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            text-decoration: none;
+
+            color: #172033;
+
+            font-size: 22px;
+
+            font-weight: 800;
+        }
+
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+
+            border-radius: 11px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #5b5ff7,
+                    #7b61ff
+                );
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: 800;
+
+            box-shadow:
+                0 7px 18px
+                rgba(
+                    91,
+                    95,
+                    247,
+                    0.25
+                );
+        }
+
+
+        .nav-links {
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+        }
+
+
+        .nav-links a {
+            text-decoration: none;
+
+            color: #5f687a;
+
+            padding:
+                10px 14px;
+
+            border-radius: 10px;
+
+            font-size: 14px;
+
+            font-weight: 650;
+
+            transition:
+                background 0.2s,
+                color 0.2s,
+                transform 0.2s;
+        }
+
+
+        .nav-links a:hover {
+            background: #eef0ff;
+
+            color: #5659e8;
+
+            transform:
+                translateY(-1px);
+        }
+
+
+        /* =========================================================
+           MAIN
+        ========================================================= */
+
+        main {
+            min-height:
+                calc(100vh - 72px);
+        }
+
+
+        .container {
+            width:
+                min(1180px, 92%);
+
+            margin: 0 auto;
+
+            padding: 55px 0;
+        }
+
+
+        /* =========================================================
+           GENERAL BUTTONS
+        ========================================================= */
+
+        .btn {
+            border: none;
+
+            border-radius: 11px;
+
+            padding:
+                13px 20px;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.2s,
+                box-shadow 0.2s,
+                opacity 0.2s;
+
+            text-decoration: none;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 7px;
+        }
+
+
+        .btn:hover {
+            transform:
+                translateY(-1px);
+        }
+
+
+        .btn:disabled {
+            opacity: 0.65;
+
+            cursor: not-allowed;
+
+            transform: none;
+        }
+
+
+        .btn-primary {
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #5b5ff7,
+                    #7b61ff
+                );
+
+            box-shadow:
+                0 8px 20px
+                rgba(
+                    91,
+                    95,
+                    247,
+                    0.22
+                );
+        }
+
+
+        .btn-primary:hover {
+            box-shadow:
+                0 11px 25px
+                rgba(
+                    91,
+                    95,
+                    247,
+                    0.30
+                );
+        }
+
+
+        .btn-secondary {
+            background: #eef0ff;
+
+            color: #5659e8;
+        }
+
+
+        .btn-danger {
+            background: #ffe9eb;
+
+            color: #cf3342;
+        }
+
+
+        /* =========================================================
+           COMMON CARD
+        ========================================================= */
+
+        .card {
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.97
+                );
+
+            border:
+                1px solid #e8ebf2;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 18px 45px
+                rgba(
+                    35,
+                    45,
+                    75,
+                    0.08
+                );
+        }
+
+
+        /* =========================================================
+           HERO
+        ========================================================= */
+
+        .hero {
+            text-align: center;
+
+            margin-bottom: 38px;
+        }
+
+
+        .hero-badge {
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 7px;
+
+            padding:
+                8px 13px;
+
+            border-radius: 30px;
+
+            background: #eef0ff;
+
+            color: #595ce7;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            margin-bottom: 16px;
+        }
+
+
+        .hero h1 {
+            font-size:
+                clamp(
+                    34px,
+                    6vw,
+                    58px
+                );
+
+            line-height: 1.05;
+
+            margin-bottom: 16px;
+
+            letter-spacing: -1.8px;
+        }
+
+
+        .hero h1 span {
+            background:
+                linear-gradient(
+                    135deg,
+                    #5559eb,
+                    #8a63f8
+                );
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+
+            background-clip: text;
+        }
+
+
+        .hero p {
+            color: #6c7587;
+
+            max-width: 680px;
+
+            margin: auto;
+
+            line-height: 1.7;
+
+            font-size: 16px;
+        }
+
+
+        /* =========================================================
+           GENERATOR LAYOUT
+        ========================================================= */
+
+        .generator-layout {
+            display: grid;
+
+            grid-template-columns:
+                minmax(0, 1.35fr)
+                minmax(330px, 0.8fr);
+
+            gap: 25px;
+
+            align-items: start;
+        }
+
+
+        .generator-card {
+            padding: 28px;
+        }
+
+
+        .preview-card {
+            padding: 28px;
+
+            position: sticky;
+
+            top: 95px;
+
+            text-align: center;
+        }
+
+
+        .section-heading {
+            margin-bottom: 20px;
+        }
+
+
+        .section-heading h2 {
+            font-size: 21px;
+
+            margin-bottom: 6px;
+        }
+
+
+        .section-heading p {
+            font-size: 14px;
+
+            color: #7b8494;
+
+            line-height: 1.5;
+        }
+
+
+        /* =========================================================
+           QR TYPE GRID
+        ========================================================= */
+
+        .type-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 10px;
+
+            margin-bottom: 28px;
+        }
+
+
+        .type-option {
+            border:
+                1px solid #e2e6ef;
+
+            background:
+                #fafbfe;
+
+            padding:
+                13px 8px;
+
+            border-radius: 12px;
+
+            cursor: pointer;
+
+            text-align: center;
+
+            font-family: inherit;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            line-height: 1.45;
+
+            color: #687184;
+
+            transition:
+                border-color 0.2s,
+                background 0.2s,
+                color 0.2s,
+                transform 0.2s,
+                box-shadow 0.2s;
+        }
+
+
+        .type-option:hover {
+            border-color: #8a8ef8;
+
+            background: #f4f4ff;
+
+            color: #5659e8;
+
+            transform:
+                translateY(-1px);
+        }
+
+
+        .type-option.active {
+            border-color: #6265ef;
+
+            background: #eeeeff;
+
+            color: #5659e8;
+
+            box-shadow:
+                0 5px 15px
+                rgba(
+                    91,
+                    95,
+                    247,
+                    0.10
+                );
+        }
+
+
+        /* =========================================================
+           FORM
+        ========================================================= */
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+
+        .form-group label {
+            display: block;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            color: #2c3548;
+
+            margin-bottom: 8px;
+        }
+
+
+        .form-control {
+            width: 100%;
+
+            border:
+                1px solid #dfe3eb;
+
+            background:
+                #fbfcfe;
+
+            border-radius: 11px;
+
+            padding:
+                13px 14px;
+
+            outline: none;
+
+            font-size: 14px;
+
+            color: #20283a;
+
+            transition:
+                border-color 0.2s,
+                box-shadow 0.2s,
+                background 0.2s;
+        }
+
+
+        .form-control:hover {
+            border-color: #cbd1dc;
+        }
+
+
+        .form-control:focus {
+            border-color: #7376f3;
+
+            background: white;
+
+            box-shadow:
+                0 0 0 4px
+                rgba(
+                    91,
+                    95,
+                    247,
+                    0.09
+                );
+        }
+
+
+        .form-control::placeholder {
+            color: #a0a8b7;
+        }
+
+
+        textarea.form-control {
+            min-height: 120px;
+
+            resize: vertical;
+
+            line-height: 1.55;
+        }
+
+
+        select.form-control {
+            cursor: pointer;
+        }
+
+
+        .two-column {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 15px;
+        }
+
+
+        .generate-button {
+            width: 100%;
+
+            margin-top: 8px;
+
+            padding:
+                15px 20px;
+
+            font-size: 15px;
+        }
+
+
+        /* =========================================================
+           ERROR
+        ========================================================= */
+
+        .alert {
+            padding:
+                13px 15px;
+
+            border-radius: 10px;
+
+            margin-bottom: 18px;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            line-height: 1.5;
+        }
+
+
+        .alert-error {
+            background: #fff0f1;
+
+            border:
+                1px solid #ffd3d7;
+
+            color: #bd3443;
+        }
+
+
+        /* =========================================================
+           PREVIEW
+        ========================================================= */
+
+        .preview-box {
+            min-height: 360px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-direction: column;
+
+            border:
+                2px dashed #e0e4ed;
+
+            border-radius: 16px;
+
+            padding: 20px;
+
+            background: #fbfcff;
+        }
+
+
+        .qr-image {
+            width:
+                min(280px, 85%);
+
+            max-width: 100%;
+
+            height: auto;
+
+            border-radius: 8px;
+
+            background: white;
+
+            box-shadow:
+                0 12px 30px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.09
+                );
+        }
+
+
+        .empty-icon {
+            width: 66px;
+
+            height: 66px;
+
+            border-radius: 18px;
+
+            background: #eeeeff;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 30px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .empty-title {
+            font-weight: 800;
+
+            font-size: 17px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .empty-text {
+            color: #7b8494;
+
+            font-size: 14px;
+
+            line-height: 1.5;
+
+            text-align: center;
+
+            max-width: 270px;
+        }
+
+
+        .download-button {
+            margin-top: 18px;
+
+            width: 100%;
+        }
+
+
+        .content-display {
+            margin-top: 18px;
+
+            background: #f6f7fb;
+
+            border-radius: 11px;
+
+            padding: 12px;
+
+            font-size: 12px;
+
+            color: #70798b;
+
+            text-align: left;
+
+            max-height: 130px;
+
+            overflow-y: auto;
+
+            word-break: break-word;
+
+            width: 100%;
+
+            line-height: 1.5;
+        }
+
+
+        /* =========================================================
+           FEATURE CARDS
+        ========================================================= */
+
+        .features {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 17px;
+
+            margin-top: 25px;
+        }
+
+
+        .feature {
+            padding: 23px;
+        }
+
+
+        .feature-icon {
+            width: 42px;
+
+            height: 42px;
+
+            border-radius: 12px;
+
+            background: #eef0ff;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin-bottom: 13px;
+
+            font-size: 20px;
+        }
+
+
+        .feature h3 {
+            font-size: 16px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .feature p {
+            font-size: 13px;
+
+            color: #737c8d;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================================================
+           PAGE HEADER
+        ========================================================= */
+
+        .page-header {
+            margin-bottom: 28px;
+        }
+
+
+        .page-header h1 {
+            font-size: 36px;
+
+            margin-bottom: 8px;
+
+            letter-spacing: -0.7px;
+        }
+
+
+        .page-header p {
+            color: #737c8d;
+
+            line-height: 1.6;
+
+            font-size: 15px;
+        }
+
+
+        /* =========================================================
+           INFO CARDS
+        ========================================================= */
+
+        .info-card {
+            padding: 30px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .info-card h2 {
+            margin-bottom: 10px;
+
+            font-size: 21px;
+        }
+
+
+        .info-card p {
+            color: #687184;
+
+            line-height: 1.8;
+
+            margin-bottom: 12px;
+        }
+
+
+        /* =========================================================
+           FLASH MESSAGES
+        ========================================================= */
+
+        .flash-wrapper {
+            width:
+                min(1180px, 92%);
+
+            margin:
+                20px auto 0;
+        }
+
+
+        .flash {
+            padding:
+                13px 16px;
+
+            border-radius: 11px;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            margin-bottom: 10px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            transition:
+                opacity 0.3s,
+                transform 0.3s;
+        }
+
+
+        .flash-success {
+            background: #eafaf0;
+
+            color: #21884d;
+
+            border:
+                1px solid #c9efd8;
+        }
+
+
+        .flash-error {
+            background: #fff0f1;
+
+            color: #bd3443;
+
+            border:
+                1px solid #ffd3d7;
+        }
+
+
+        .flash-close {
+            border: none;
+
+            background: none;
+
+            font-size: 18px;
+
+            cursor: pointer;
+
+            color: inherit;
+
+            line-height: 1;
+        }
+
+
+        /* =========================================================
+           HISTORY TOOLBAR
+        ========================================================= */
+
+        .history-toolbar {
+            padding: 20px;
+
+            margin-bottom: 22px;
+
+            display: flex;
+
+            gap: 12px;
+
+            align-items: center;
+
+            justify-content:
+                space-between;
+        }
+
+
+        .search-form {
+            display: flex;
+
+            gap: 10px;
+
+            flex: 1;
+
+            max-width: 650px;
+        }
+
+
+        .search-input {
+            flex: 1;
+
+            padding:
+                13px 15px;
+
+            border:
+                1px solid #dfe3eb;
+
+            border-radius: 11px;
+
+            outline: none;
+
+            font-size: 14px;
+
+            background: #fbfcfe;
+
+            color: #20283a;
+        }
+
+
+        .search-input:focus {
+            border-color: #7376f3;
+
+            box-shadow:
+                0 0 0 4px
+                rgba(
+                    91,
+                    95,
+                    247,
+                    0.09
+                );
+        }
+
+
+        /* =========================================================
+           HISTORY GRID
+        ========================================================= */
+
+        .history-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+        }
+
+
+        .history-card {
+            padding: 20px;
+
+            overflow: hidden;
+        }
+
+
+        .history-image-wrapper {
+            background: #f8f9fc;
+
+            border-radius: 14px;
+
+            padding: 20px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            margin-bottom: 16px;
+        }
+
+
+        .history-image {
+            width: 180px;
+
+            max-width: 100%;
+
+            height: auto;
+
+            border-radius: 7px;
+
+            background: white;
+        }
+
+
+        .history-type {
+            display: inline-block;
+
+            padding:
+                6px 9px;
+
+            border-radius: 20px;
+
+            background: #eef0ff;
+
+            color: #5659e8;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+
+            margin-bottom: 9px;
+        }
+
+
+        .history-label {
+            font-size: 17px;
+
+            font-weight: 800;
+
+            margin-bottom: 7px;
+
+            word-break: break-word;
+
+            line-height: 1.35;
+        }
+
+
+        .history-date {
+            font-size: 12px;
+
+            color: #8b94a4;
+
+            margin-bottom: 12px;
+        }
+
+
+        .history-content {
+            background: #f6f7fa;
+
+            padding: 10px;
+
+            border-radius: 9px;
+
+            font-size: 12px;
+
+            color: #70798b;
+
+            height: 65px;
+
+            overflow: hidden;
+
+            word-break: break-word;
+
+            margin-bottom: 15px;
+
+            line-height: 1.5;
+        }
+
+
+        .history-actions {
+            display: flex;
+
+            gap: 8px;
+        }
+
+
+        .history-actions .btn {
+            flex: 1;
+
+            text-align: center;
+
+            padding:
+                10px 8px;
+
+            font-size: 12px;
+        }
+
+
+        /* =========================================================
+           EMPTY HISTORY
+        ========================================================= */
+
+        .empty-history {
+            text-align: center;
+
+            padding:
+                70px 20px;
+        }
+
+
+        .empty-history h2 {
+            margin-bottom: 7px;
+        }
+
+
+        .empty-history p {
+            color: #777f90;
+
+            margin-bottom: 20px;
+        }
+
+
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+
+        .site-footer {
+            text-align: center;
+
+            padding: 30px;
+
+            color: #8a93a4;
+
+            font-size: 13px;
+        }
+
+
+        /* =========================================================
+           RESPONSIVE - TABLET
+        ========================================================= */
+
+        @media (max-width: 1000px) {
+
+            .generator-layout {
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .preview-card {
+                position: static;
+            }
+
+
+            .features {
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+
+            .history-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+        }
+
+
+        /* =========================================================
+           RESPONSIVE - MOBILE
+        ========================================================= */
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                padding:
+                    10px 4%;
+
+                min-height: 68px;
+            }
+
+
+            .logo {
+                font-size: 18px;
+            }
+
+
+            .logo-icon {
+                width: 34px;
+
+                height: 34px;
+
+                font-size: 14px;
+            }
+
+
+            .nav-links {
+                gap: 2px;
+            }
+
+
+            .nav-links a {
+                padding:
+                    8px 6px;
+
+                font-size: 12px;
+            }
+
+
+            .container {
+                width: 92%;
+
+                padding:
+                    35px 0;
+            }
+
+
+            .hero {
+                margin-bottom: 28px;
+            }
+
+
+            .hero h1 {
+                font-size:
+                    clamp(
+                        32px,
+                        10vw,
+                        45px
+                    );
+            }
+
+
+            .hero p {
+                font-size: 14px;
+            }
+
+
+            .generator-card,
+            .preview-card {
+                padding: 20px;
+            }
+
+
+            .type-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+
+            .two-column {
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .features {
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .history-grid {
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .history-toolbar {
+                flex-direction: column;
+
+                align-items:
+                    stretch;
+            }
+
+
+            .search-form {
+                max-width: none;
+            }
+
+
+            .search-form .btn {
+                white-space:
+                    nowrap;
+            }
+
+
+            .page-header h1 {
+                font-size: 30px;
+            }
+        }
+
+
+        /* =========================================================
+           VERY SMALL MOBILE
+        ========================================================= */
+
+        @media (max-width: 420px) {
+
+            .nav-links a {
+                font-size: 11px;
+
+                padding:
+                    7px 5px;
+            }
+
+
+            .logo {
+                gap: 6px;
+
+                font-size: 16px;
+            }
+
+
+            .logo-icon {
+                width: 30px;
+
+                height: 30px;
+            }
+
+
+            .type-option {
+                font-size: 12px;
+
+                padding:
+                    11px 5px;
+            }
+
+
+            .search-form {
+                flex-direction: column;
+            }
+
+
+            .history-actions {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================================
+         NAVBAR
+    ========================================================= -->
+
+    <nav class="navbar">
+
+        <a
+            href="{{ url_for('home') }}"
+            class="logo"
+        >
+
+            <span class="logo-icon">
+                QR
+            </span>
+
+            QR Nexus
+
+        </a>
+
+
+        <div class="nav-links">
+
+            <a
+                href="{{ url_for('home') }}"
+            >
+                Generator
+            </a>
+
+
+            <a
+                href="{{ url_for('history') }}"
+            >
+                History
+            </a>
+
+
+            <a
+                href="{{ url_for('about') }}"
+            >
+                About
+            </a>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =========================================================
+         FLASH MESSAGES
+    ========================================================= -->
+
+    {% with messages =
+        get_flashed_messages(
+            with_categories=true
+        )
+    %}
+
+        {% if messages %}
+
+            <div class="flash-wrapper">
+
+                {% for category, message in messages %}
+
+                    <div
+                        class="
+                            flash
+                            {% if category == 'success' %}
+                                flash-success
+                            {% else %}
+                                flash-error
+                            {% endif %}
+                        "
+                    >
+
+                        <span>
+                            {{ message }}
+                        </span>
+
+
+                        <button
+                            class="flash-close"
+                            type="button"
+                            onclick="
+                                this.parentElement.remove();
+                            "
+                        >
+                            ×
+                        </button>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+    {% endwith %}
+
+
+
+    <!-- =========================================================
+         PAGE CONTENT
+    ========================================================= -->
+
+    <main>
+
+        {% block content %}
+
+        {% endblock %}
+
+    </main>
+
+
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================= -->
+
+    <footer class="site-footer">
+
+        QR Nexus —
+        Smart Adaptive QR Platform
+
+    </footer>
+
+
+
+    <!-- =========================================================
+         JAVASCRIPT
+    ========================================================= -->
+
+    <script>
+
+
+        /* =========================================================
+           QR TYPE SWITCHER
+        ========================================================= */
+
+        function showQRType(type) {
+
+            const sections =
+                document.querySelectorAll(
+                    ".qr-section"
+                );
+
+
+            sections.forEach(
+                function(section) {
+
+                    section.style.display =
+                        "none";
+
+                }
+            );
+
+
+            const selected =
+                document.getElementById(
+                    type + "-section"
+                );
+
+
+            if (selected) {
+
+                selected.style.display =
+                    "block";
+
+            }
+
+
+            const buttons =
+                document.querySelectorAll(
+                    ".type-option"
+                );
+
+
+            buttons.forEach(
+                function(button) {
+
+                    button.classList.remove(
+                        "active"
+                    );
+
+                }
+            );
+
+
+            const activeButton =
+                document.querySelector(
+                    '[data-type="' +
+                    type +
+                    '"]'
+                );
+
+
+            if (activeButton) {
+
+                activeButton.classList.add(
+                    "active"
+                );
+
+            }
+
+
+            const hiddenType =
+                document.getElementById(
+                    "qr_type"
+                );
+
+
+            if (hiddenType) {
+
+                hiddenType.value =
+                    type;
+
+            }
+
+        }
+
+
+
+        /* =========================================================
+           PAGE LOAD
+        ========================================================= */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function() {
+
+                const current =
+                    document.getElementById(
+                        "qr_type"
+                    );
+
+
+                if (current) {
+
+                    showQRType(
+                        current.value ||
+                        "text"
+                    );
+
+                }
+
+            }
+        );
+
+
+
+        /* =========================================================
+           GENERATE BUTTON LOADING
+        ========================================================= */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function() {
+
+                const form =
+                    document.getElementById(
+                        "qr-generator-form"
+                    );
+
+
+                if (!form) {
+
+                    return;
+
+                }
+
+
+                form.addEventListener(
+                    "submit",
+                    function() {
+
+                        const button =
+                            document.getElementById(
+                                "generate-button"
+                            );
+
+
+                        if (button) {
+
+                            button.innerText =
+                                "Generating QR...";
+
+                            button.disabled =
+                                true;
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+
+
+        /* =========================================================
+           FLASH AUTO-HIDE
+        ========================================================= */
+
+        setTimeout(
+            function() {
+
+                document
+                    .querySelectorAll(
+                        ".flash"
+                    )
+                    .forEach(
+                        function(message) {
+
+                            message.style.opacity =
+                                "0";
+
+                            message.style.transform =
+                                "translateY(-5px)";
+
+
+                            setTimeout(
+                                function() {
+
+                                    message.remove();
+
+                                },
+                                300
+                            );
+
+                        }
+                    );
+
+            },
+            4000
+        );
+
+
+
+        /* =========================================================
+           DELETE CONFIRMATION
+        ========================================================= */
+
+        function confirmDelete() {
+
+            return confirm(
+                "Are you sure you want to delete this QR code?"
+            );
+
+        }
+
+
+
+        /* =========================================================
+           CLEAR HISTORY CONFIRMATION
+        ========================================================= */
+
+        function confirmClear() {
+
+            return confirm(
+                "Are you sure you want to clear your entire QR history?"
+            );
+
+        }
+
+
+    </script>
+
+
+
+    {% block extra_script %}
+
+    {% endblock %}
+
+
+</body>
+
+</html>

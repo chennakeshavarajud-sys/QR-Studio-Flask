@@ -1,0 +1,250 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+QR Nexus - History
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container">
+
+
+    <div class="page-header">
+
+        <h1>
+            QR History
+        </h1>
+
+        <p>
+            View and manage all QR codes generated
+            using QR Nexus.
+        </p>
+
+    </div>
+
+
+
+    <!-- SEARCH + CLEAR -->
+
+    <div class="card history-toolbar">
+
+
+        <form
+            action="{{ url_for('history') }}"
+            method="GET"
+            class="search-form"
+        >
+
+            <input
+                type="search"
+                name="search"
+                class="search-input"
+                placeholder="Search by name, type or content..."
+                value="{{ search }}"
+            >
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                🔍 Search
+            </button>
+
+        </form>
+
+
+
+        {% if qr_codes %}
+
+        <form
+            action="{{ url_for('clear_history') }}"
+            method="POST"
+            onsubmit="return confirmClear();"
+        >
+
+            <button
+                type="submit"
+                class="btn btn-danger"
+            >
+                🗑 Clear All
+            </button>
+
+        </form>
+
+        {% endif %}
+
+
+    </div>
+
+
+
+    <!-- RESULTS -->
+
+    {% if qr_codes %}
+
+
+        <div class="history-grid">
+
+
+            {% for qr in qr_codes %}
+
+
+                <div class="card history-card">
+
+
+                    <div class="history-image-wrapper">
+
+                        <img
+                            src="{{ url_for(
+                                'static',
+                                filename='generated_qr/' + qr['filename']
+                            ) }}"
+                            alt="QR Code"
+                            class="history-image"
+                        >
+
+                    </div>
+
+
+                    <div class="history-type">
+
+                        {{ qr['qr_type'] }}
+
+                    </div>
+
+
+                    <div class="history-label">
+
+                        {{ qr['label'] }}
+
+                    </div>
+
+
+                    <div class="history-date">
+
+                        Created:
+                        {{ qr['created_at'] }}
+
+                    </div>
+
+
+                    <div class="history-content">
+
+                        {{ qr['content'] }}
+
+                    </div>
+
+
+                    <div class="history-actions">
+
+
+                        <a
+                            href="{{ url_for(
+                                'download',
+                                filename=qr['filename']
+                            ) }}"
+                            class="btn btn-primary"
+                        >
+                            ⬇ Download
+                        </a>
+
+
+                        <form
+                            action="{{ url_for(
+                                'delete',
+                                qr_id=qr['id']
+                            ) }}"
+                            method="POST"
+                            style="flex:1;"
+                            onsubmit="
+                                return confirmDelete();
+                            "
+                        >
+
+                            <button
+                                type="submit"
+                                class="btn btn-danger"
+                                style="width:100%;"
+                            >
+                                🗑 Delete
+                            </button>
+
+                        </form>
+
+
+                    </div>
+
+
+                </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+    {% else %}
+
+
+        <div
+            class="card empty-history"
+        >
+
+            <div class="empty-icon">
+                🕘
+            </div>
+
+
+            {% if search %}
+
+                <h2>
+                    No results found
+                </h2>
+
+                <p>
+                    Nothing matched:
+                    <strong>
+                        {{ search }}
+                    </strong>
+                </p>
+
+                <a
+                    href="{{ url_for('history') }}"
+                    class="btn btn-primary"
+                >
+                    View All QR Codes
+                </a>
+
+            {% else %}
+
+                <h2>
+                    No QR codes yet
+                </h2>
+
+                <p>
+                    Generate your first QR code
+                    and it will appear here.
+                </p>
+
+                <a
+                    href="{{ url_for('home') }}"
+                    class="btn btn-primary"
+                >
+                    ✨ Create QR Code
+                </a>
+
+            {% endif %}
+
+
+        </div>
+
+
+    {% endif %}
+
+
+</div>
+
+{% endblock %}

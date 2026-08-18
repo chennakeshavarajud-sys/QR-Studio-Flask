@@ -1,0 +1,815 @@
+{% extends "base.html" %}
+
+{% block title %}
+QR Nexus - Smart QR Generator
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container">
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-badge">
+            ✨ Smart QR Platform
+        </div>
+
+
+        <h1>
+            Create
+            <span>Powerful QR Codes</span>
+        </h1>
+
+
+        <p>
+            Generate QR codes for text, websites, email,
+            Wi-Fi, WhatsApp, contacts and more.
+            QR Nexus will later evolve into a smart
+            adaptive QR platform.
+        </p>
+
+    </section>
+
+
+
+    <!-- GENERATOR -->
+
+    <div class="generator-layout">
+
+
+        <!-- LEFT -->
+
+        <section class="card generator-card">
+
+
+            <div class="section-heading">
+
+                <h2>
+                    Create your QR code
+                </h2>
+
+                <p>
+                    Select a format and enter your information.
+                </p>
+
+            </div>
+
+
+
+            <!-- QR TYPE -->
+
+            <div class="type-grid">
+
+
+                <button
+                    type="button"
+                    class="type-option active"
+                    data-type="text"
+                    onclick="showQRType('text')"
+                >
+                    📝
+                    <br>
+                    Text
+                </button>
+
+
+                <button
+                    type="button"
+                    class="type-option"
+                    data-type="url"
+                    onclick="showQRType('url')"
+                >
+                    🌐
+                    <br>
+                    URL
+                </button>
+
+
+                <button
+                    type="button"
+                    class="type-option"
+                    data-type="email"
+                    onclick="showQRType('email')"
+                >
+                    ✉️
+                    <br>
+                    Email
+                </button>
+
+
+                <button
+                    type="button"
+                    class="type-option"
+                    data-type="phone"
+                    onclick="showQRType('phone')"
+                >
+                    📞
+                    <br>
+                    Phone
+                </button>
+
+
+                <button
+                    type="button"
+                    class="type-option"
+                    data-type="wifi"
+                    onclick="showQRType('wifi')"
+                >
+                    📶
+                    <br>
+                    Wi-Fi
+                </button>
+
+
+                <button
+                    type="button"
+                    class="type-option"
+                    data-type="sms"
+                    onclick="showQRType('sms')"
+                >
+                    💬
+                    <br>
+                    SMS
+                </button>
+
+
+                <button
+                    type="button"
+                    class="type-option"
+                    data-type="whatsapp"
+                    onclick="showQRType('whatsapp')"
+                >
+                    🟢
+                    <br>
+                    WhatsApp
+                </button>
+
+
+                <button
+                    type="button"
+                    class="type-option"
+                    data-type="contact"
+                    onclick="showQRType('contact')"
+                >
+                    👤
+                    <br>
+                    Contact
+                </button>
+
+
+            </div>
+
+
+
+            <!-- FORM -->
+
+            <form
+                id="qr-generator-form"
+                action="{{ url_for('generate') }}"
+                method="POST"
+            >
+
+
+                <input
+                    type="hidden"
+                    name="qr_type"
+                    id="qr_type"
+                    value="{{ form_data.get('qr_type', 'text') }}"
+                >
+
+
+
+                <!-- ERROR -->
+
+                {% if error %}
+
+                <div class="alert alert-error">
+
+                    ⚠️ {{ error }}
+
+                </div>
+
+                {% endif %}
+
+
+
+                <!-- TEXT -->
+
+                <div
+                    id="text-section"
+                    class="qr-section"
+                >
+
+                    <div class="form-group">
+
+                        <label for="text">
+                            Enter your text
+                        </label>
+
+                        <textarea
+                            class="form-control"
+                            id="text"
+                            name="text"
+                            placeholder="Write your message or text here..."
+                        >{{ form_data.get('text', '') }}</textarea>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- URL -->
+
+                <div
+                    id="url-section"
+                    class="qr-section"
+                    style="display:none"
+                >
+
+                    <div class="form-group">
+
+                        <label for="url">
+                            Website URL
+                        </label>
+
+                        <input
+                            class="form-control"
+                            type="text"
+                            id="url"
+                            name="url"
+                            placeholder="https://example.com"
+                            value="{{ form_data.get('url', '') }}"
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- EMAIL -->
+
+                <div
+                    id="email-section"
+                    class="qr-section"
+                    style="display:none"
+                >
+
+                    <div class="form-group">
+
+                        <label>
+                            Email address
+                        </label>
+
+                        <input
+                            class="form-control"
+                            type="email"
+                            name="email"
+                            placeholder="example@gmail.com"
+                            value="{{ form_data.get('email', '') }}"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Subject
+                        </label>
+
+                        <input
+                            class="form-control"
+                            type="text"
+                            name="subject"
+                            placeholder="Email subject"
+                            value="{{ form_data.get('subject', '') }}"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Message
+                        </label>
+
+                        <textarea
+                            class="form-control"
+                            name="message"
+                            placeholder="Email message..."
+                        >{{ form_data.get('message', '') }}</textarea>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PHONE -->
+
+                <div
+                    id="phone-section"
+                    class="qr-section"
+                    style="display:none"
+                >
+
+                    <div class="form-group">
+
+                        <label>
+                            Phone number
+                        </label>
+
+                        <input
+                            class="form-control"
+                            type="text"
+                            name="phone"
+                            placeholder="+91 98765 43210"
+                            value="{{ form_data.get('phone', '') }}"
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- WIFI -->
+
+                <div
+                    id="wifi-section"
+                    class="qr-section"
+                    style="display:none"
+                >
+
+                    <div class="form-group">
+
+                        <label>
+                            Wi-Fi network name
+                        </label>
+
+                        <input
+                            class="form-control"
+                            type="text"
+                            name="ssid"
+                            placeholder="My WiFi"
+                            value="{{ form_data.get('ssid', '') }}"
+                        >
+
+                    </div>
+
+
+                    <div class="two-column">
+
+                        <div class="form-group">
+
+                            <label>
+                                Password
+                            </label>
+
+                            <input
+                                class="form-control"
+                                type="text"
+                                name="password"
+                                placeholder="Wi-Fi password"
+                                value="{{ form_data.get('password', '') }}"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Security
+                            </label>
+
+                            <select
+                                class="form-control"
+                                name="security"
+                            >
+
+                                <option value="WPA">
+                                    WPA/WPA2
+                                </option>
+
+                                <option value="WEP">
+                                    WEP
+                                </option>
+
+                                <option value="nopass">
+                                    No Password
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Network visibility
+                        </label>
+
+                        <select
+                            class="form-control"
+                            name="hidden"
+                        >
+
+                            <option value="false">
+                                Visible
+                            </option>
+
+                            <option value="true">
+                                Hidden
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SMS -->
+
+                <div
+                    id="sms-section"
+                    class="qr-section"
+                    style="display:none"
+                >
+
+                    <div class="form-group">
+
+                        <label>
+                            Phone number
+                        </label>
+
+                        <input
+                            class="form-control"
+                            type="text"
+                            name="sms_phone"
+                            placeholder="+91 98765 43210"
+                            value="{{ form_data.get('sms_phone', '') }}"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Message
+                        </label>
+
+                        <textarea
+                            class="form-control"
+                            name="sms_message"
+                            placeholder="Your SMS message..."
+                        >{{ form_data.get('sms_message', '') }}</textarea>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- WHATSAPP -->
+
+                <div
+                    id="whatsapp-section"
+                    class="qr-section"
+                    style="display:none"
+                >
+
+                    <div class="form-group">
+
+                        <label>
+                            WhatsApp number
+                        </label>
+
+                        <input
+                            class="form-control"
+                            type="text"
+                            name="whatsapp_phone"
+                            placeholder="+91 98765 43210"
+                            value="{{ form_data.get('whatsapp_phone', '') }}"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Pre-filled message
+                        </label>
+
+                        <textarea
+                            class="form-control"
+                            name="whatsapp_message"
+                            placeholder="Hello, I would like more information..."
+                        >{{ form_data.get('whatsapp_message', '') }}</textarea>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- CONTACT -->
+
+                <div
+                    id="contact-section"
+                    class="qr-section"
+                    style="display:none"
+                >
+
+                    <div class="two-column">
+
+                        <div class="form-group">
+
+                            <label>
+                                First name
+                            </label>
+
+                            <input
+                                class="form-control"
+                                type="text"
+                                name="first_name"
+                                placeholder="First name"
+                                value="{{ form_data.get('first_name', '') }}"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Last name
+                            </label>
+
+                            <input
+                                class="form-control"
+                                type="text"
+                                name="last_name"
+                                placeholder="Last name"
+                                value="{{ form_data.get('last_name', '') }}"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Organization
+                        </label>
+
+                        <input
+                            class="form-control"
+                            type="text"
+                            name="organization"
+                            placeholder="Company / College"
+                            value="{{ form_data.get('organization', '') }}"
+                        >
+
+                    </div>
+
+
+                    <div class="two-column">
+
+                        <div class="form-group">
+
+                            <label>
+                                Phone
+                            </label>
+
+                            <input
+                                class="form-control"
+                                type="text"
+                                name="contact_phone"
+                                placeholder="+91..."
+                                value="{{ form_data.get('contact_phone', '') }}"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Email
+                            </label>
+
+                            <input
+                                class="form-control"
+                                type="email"
+                                name="contact_email"
+                                placeholder="email@example.com"
+                                value="{{ form_data.get('contact_email', '') }}"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Website
+                        </label>
+
+                        <input
+                            class="form-control"
+                            type="text"
+                            name="website"
+                            placeholder="https://example.com"
+                            value="{{ form_data.get('website', '') }}"
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <button
+                    id="generate-button"
+                    type="submit"
+                    class="btn btn-primary generate-button"
+                >
+                    ✨ Generate QR Code
+                </button>
+
+
+            </form>
+
+        </section>
+
+
+
+        <!-- RIGHT PREVIEW -->
+
+        <section class="card preview-card">
+
+            <div class="section-heading">
+
+                <h2>
+                    Live Preview
+                </h2>
+
+                <p>
+                    Your generated QR code appears here.
+                </p>
+
+            </div>
+
+
+            <div class="preview-box">
+
+
+                {% if qr_image %}
+
+                    <img
+                        src="{{ qr_image }}"
+                        alt="Generated QR Code"
+                        class="qr-image"
+                    >
+
+                    <a
+                        href="{{ qr_image }}"
+                        download
+                        class="btn btn-primary download-button"
+                    >
+                        ⬇ Download PNG
+                    </a>
+
+
+                    {% if qr_content %}
+
+                    <div class="content-display">
+
+                        <strong>
+                            QR Content:
+                        </strong>
+
+                        <br><br>
+
+                        {{ qr_content }}
+
+                    </div>
+
+                    {% endif %}
+
+
+                {% else %}
+
+
+                    <div class="empty-icon">
+                        ▦
+                    </div>
+
+
+                    <div class="empty-title">
+                        No QR code yet
+                    </div>
+
+
+                    <div class="empty-text">
+                        Enter your information and click
+                        <strong>Generate QR Code</strong>
+                        to create your QR.
+                    </div>
+
+
+                {% endif %}
+
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+
+    <!-- FEATURES -->
+
+    <section class="features">
+
+
+        <div class="card feature">
+
+            <div class="feature-icon">
+                ⚡
+            </div>
+
+            <h3>
+                Fast Generation
+            </h3>
+
+            <p>
+                QR codes are generated directly by
+                Python using the qrcode library.
+            </p>
+
+        </div>
+
+
+        <div class="card feature">
+
+            <div class="feature-icon">
+                🔐
+            </div>
+
+            <h3>
+                Flexible Formats
+            </h3>
+
+            <p>
+                Create QR codes for URLs, Wi-Fi,
+                contacts, email, phone and more.
+            </p>
+
+        </div>
+
+
+        <div class="card feature">
+
+            <div class="feature-icon">
+                🚀
+            </div>
+
+            <h3>
+                Built for the Future
+            </h3>
+
+            <p>
+                QR Nexus will later support dynamic,
+                role-based and time-based smart QR codes.
+            </p>
+
+        </div>
+
+
+    </section>
+
+
+</div>
+
+{% endblock %}
