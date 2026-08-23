@@ -13,6 +13,7 @@ flask-cors==6.0.5
 Flask-Login==0.6.3
 Flask-MySQLdb==2.0.0
 fonttools==4.63.0
+gunicorn==26.1.0
 idna==3.18
 itsdangerous==2.2.0
 Jinja2==3.1.6
