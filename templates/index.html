@@ -10,12 +10,14 @@ QR Nexus - Smart QR Generator
 <div class="container">
 
 
-    <!-- HERO -->
+    <!-- =====================================================
+         HERO
+    ====================================================== -->
 
     <section class="hero">
 
         <div class="hero-badge">
-            ✨ Smart QR Platform
+            ⚡ Smart QR Platform
         </div>
 
 
@@ -26,34 +28,35 @@ QR Nexus - Smart QR Generator
 
 
         <p>
-            Generate QR codes for text, websites, email,
-            Wi-Fi, WhatsApp, contacts and more.
-            QR Nexus will later evolve into a smart
-            adaptive QR platform.
+            Generate static and dynamic QR codes
+            with intelligent management,
+            history tracking and QR identities.
         </p>
 
     </section>
 
 
 
-    <!-- GENERATOR -->
+    <!-- =====================================================
+         GENERATOR
+    ====================================================== -->
 
     <div class="generator-layout">
 
 
         <!-- LEFT -->
-
-        <section class="card generator-card">
+        <div class="card generator-card">
 
 
             <div class="section-heading">
 
                 <h2>
-                    Create your QR code
+                    Create QR Code
                 </h2>
 
                 <p>
-                    Select a format and enter your information.
+                    Choose a QR type and enter
+                    your information.
                 </p>
 
             </div>
@@ -69,10 +72,11 @@ QR Nexus - Smart QR Generator
                     type="button"
                     class="type-option active"
                     data-type="text"
-                    onclick="showQRType('text')"
+                    onclick="
+                        showQRType('text')
+                    "
                 >
-                    📝
-                    <br>
+                    📝<br>
                     Text
                 </button>
 
@@ -81,11 +85,12 @@ QR Nexus - Smart QR Generator
                     type="button"
                     class="type-option"
                     data-type="url"
-                    onclick="showQRType('url')"
+                    onclick="
+                        showQRType('url')
+                    "
                 >
-                    🌐
-                    <br>
-                    URL
+                    🌐<br>
+                    Website
                 </button>
 
 
@@ -93,10 +98,11 @@ QR Nexus - Smart QR Generator
                     type="button"
                     class="type-option"
                     data-type="email"
-                    onclick="showQRType('email')"
+                    onclick="
+                        showQRType('email')
+                    "
                 >
-                    ✉️
-                    <br>
+                    📧<br>
                     Email
                 </button>
 
@@ -105,10 +111,11 @@ QR Nexus - Smart QR Generator
                     type="button"
                     class="type-option"
                     data-type="phone"
-                    onclick="showQRType('phone')"
+                    onclick="
+                        showQRType('phone')
+                    "
                 >
-                    📞
-                    <br>
+                    📱<br>
                     Phone
                 </button>
 
@@ -117,10 +124,11 @@ QR Nexus - Smart QR Generator
                     type="button"
                     class="type-option"
                     data-type="wifi"
-                    onclick="showQRType('wifi')"
+                    onclick="
+                        showQRType('wifi')
+                    "
                 >
-                    📶
-                    <br>
+                    📶<br>
                     Wi-Fi
                 </button>
 
@@ -129,10 +137,11 @@ QR Nexus - Smart QR Generator
                     type="button"
                     class="type-option"
                     data-type="sms"
-                    onclick="showQRType('sms')"
+                    onclick="
+                        showQRType('sms')
+                    "
                 >
-                    💬
-                    <br>
+                    💬<br>
                     SMS
                 </button>
 
@@ -141,10 +150,11 @@ QR Nexus - Smart QR Generator
                     type="button"
                     class="type-option"
                     data-type="whatsapp"
-                    onclick="showQRType('whatsapp')"
+                    onclick="
+                        showQRType('whatsapp')
+                    "
                 >
-                    🟢
-                    <br>
+                    🟢<br>
                     WhatsApp
                 </button>
 
@@ -153,19 +163,21 @@ QR Nexus - Smart QR Generator
                     type="button"
                     class="type-option"
                     data-type="contact"
-                    onclick="showQRType('contact')"
+                    onclick="
+                        showQRType('contact')
+                    "
                 >
-                    👤
-                    <br>
+                    👤<br>
                     Contact
                 </button>
-
 
             </div>
 
 
 
-            <!-- FORM -->
+            <!-- =================================================
+                 GENERATOR FORM
+            ================================================== -->
 
             <form
                 id="qr-generator-form"
@@ -176,24 +188,10 @@ QR Nexus - Smart QR Generator
 
                 <input
                     type="hidden"
-                    name="qr_type"
                     id="qr_type"
-                    value="{{ form_data.get('qr_type', 'text') }}"
+                    name="qr_type"
+                    value="text"
                 >
-
-
-
-                <!-- ERROR -->
-
-                {% if error %}
-
-                <div class="alert alert-error">
-
-                    ⚠️ {{ error }}
-
-                </div>
-
-                {% endif %}
 
 
 
@@ -206,15 +204,14 @@ QR Nexus - Smart QR Generator
 
                     <div class="form-group">
 
-                        <label for="text">
-                            Enter your text
+                        <label>
+                            Enter Text
                         </label>
 
                         <textarea
-                            class="form-control"
-                            id="text"
                             name="text"
-                            placeholder="Write your message or text here..."
+                            class="form-control"
+                            placeholder="Enter your text here..."
                         >{{ form_data.get('text', '') }}</textarea>
 
                     </div>
@@ -228,23 +225,88 @@ QR Nexus - Smart QR Generator
                 <div
                     id="url-section"
                     class="qr-section"
-                    style="display:none"
+                    style="display:none;"
                 >
 
                     <div class="form-group">
 
-                        <label for="url">
+                        <label>
                             Website URL
                         </label>
 
                         <input
-                            class="form-control"
-                            type="text"
-                            id="url"
+                            type="url"
                             name="url"
+                            class="form-control"
                             placeholder="https://example.com"
                             value="{{ form_data.get('url', '') }}"
                         >
+
+                    </div>
+
+
+                    <!-- DYNAMIC QR -->
+
+                    <div
+                        style="
+                            background:#f5f5ff;
+                            border:1px solid #e1e2ff;
+                            border-radius:14px;
+                            padding:17px;
+                            margin-top:8px;
+                            margin-bottom:20px;
+                        "
+                    >
+
+                        <label
+                            style="
+                                display:flex;
+                                gap:11px;
+                                align-items:flex-start;
+                                cursor:pointer;
+                            "
+                        >
+
+                            <input
+                                type="checkbox"
+                                name="dynamic_qr"
+                                id="dynamic_qr"
+                                style="
+                                    width:18px;
+                                    height:18px;
+                                    margin-top:2px;
+                                    cursor:pointer;
+                                "
+                            >
+
+
+                            <span>
+
+                                <strong
+                                    style="
+                                        display:block;
+                                        color:#353b50;
+                                        margin-bottom:4px;
+                                    "
+                                >
+                                    ⚡ Make this a Dynamic QR
+                                </strong>
+
+
+                                <small
+                                    style="
+                                        color:#747d8e;
+                                        line-height:1.5;
+                                    "
+                                >
+                                    Create a unique QR Identity.
+                                    You can change the destination
+                                    later without creating a new QR.
+                                </small>
+
+                            </span>
+
+                        </label>
 
                     </div>
 
@@ -257,20 +319,20 @@ QR Nexus - Smart QR Generator
                 <div
                     id="email-section"
                     class="qr-section"
-                    style="display:none"
+                    style="display:none;"
                 >
 
                     <div class="form-group">
 
                         <label>
-                            Email address
+                            Email Address
                         </label>
 
                         <input
-                            class="form-control"
                             type="email"
                             name="email"
-                            placeholder="example@gmail.com"
+                            class="form-control"
+                            placeholder="example@email.com"
                             value="{{ form_data.get('email', '') }}"
                         >
 
@@ -284,11 +346,11 @@ QR Nexus - Smart QR Generator
                         </label>
 
                         <input
-                            class="form-control"
                             type="text"
-                            name="subject"
+                            name="email_subject"
+                            class="form-control"
                             placeholder="Email subject"
-                            value="{{ form_data.get('subject', '') }}"
+                            value="{{ form_data.get('email_subject', '') }}"
                         >
 
                     </div>
@@ -301,10 +363,10 @@ QR Nexus - Smart QR Generator
                         </label>
 
                         <textarea
+                            name="email_message"
                             class="form-control"
-                            name="message"
                             placeholder="Email message..."
-                        >{{ form_data.get('message', '') }}</textarea>
+                        >{{ form_data.get('email_message', '') }}</textarea>
 
                     </div>
 
@@ -317,20 +379,20 @@ QR Nexus - Smart QR Generator
                 <div
                     id="phone-section"
                     class="qr-section"
-                    style="display:none"
+                    style="display:none;"
                 >
 
                     <div class="form-group">
 
                         <label>
-                            Phone number
+                            Phone Number
                         </label>
 
                         <input
-                            class="form-control"
-                            type="text"
+                            type="tel"
                             name="phone"
-                            placeholder="+91 98765 43210"
+                            class="form-control"
+                            placeholder="+91 9876543210"
                             value="{{ form_data.get('phone', '') }}"
                         >
 
@@ -345,19 +407,19 @@ QR Nexus - Smart QR Generator
                 <div
                     id="wifi-section"
                     class="qr-section"
-                    style="display:none"
+                    style="display:none;"
                 >
 
                     <div class="form-group">
 
                         <label>
-                            Wi-Fi network name
+                            Wi-Fi Network Name
                         </label>
 
                         <input
-                            class="form-control"
                             type="text"
                             name="ssid"
+                            class="form-control"
                             placeholder="My WiFi"
                             value="{{ form_data.get('ssid', '') }}"
                         >
@@ -374,11 +436,11 @@ QR Nexus - Smart QR Generator
                             </label>
 
                             <input
-                                class="form-control"
                                 type="text"
-                                name="password"
+                                name="wifi_password"
+                                class="form-control"
                                 placeholder="Wi-Fi password"
-                                value="{{ form_data.get('password', '') }}"
+                                value="{{ form_data.get('wifi_password', '') }}"
                             >
 
                         </div>
@@ -391,8 +453,8 @@ QR Nexus - Smart QR Generator
                             </label>
 
                             <select
-                                class="form-control"
                                 name="security"
+                                class="form-control"
                             >
 
                                 <option value="WPA">
@@ -413,30 +475,6 @@ QR Nexus - Smart QR Generator
 
                     </div>
 
-
-                    <div class="form-group">
-
-                        <label>
-                            Network visibility
-                        </label>
-
-                        <select
-                            class="form-control"
-                            name="hidden"
-                        >
-
-                            <option value="false">
-                                Visible
-                            </option>
-
-                            <option value="true">
-                                Hidden
-                            </option>
-
-                        </select>
-
-                    </div>
-
                 </div>
 
 
@@ -446,20 +484,20 @@ QR Nexus - Smart QR Generator
                 <div
                     id="sms-section"
                     class="qr-section"
-                    style="display:none"
+                    style="display:none;"
                 >
 
                     <div class="form-group">
 
                         <label>
-                            Phone number
+                            Phone Number
                         </label>
 
                         <input
-                            class="form-control"
-                            type="text"
+                            type="tel"
                             name="sms_phone"
-                            placeholder="+91 98765 43210"
+                            class="form-control"
+                            placeholder="+91 9876543210"
                             value="{{ form_data.get('sms_phone', '') }}"
                         >
 
@@ -473,8 +511,8 @@ QR Nexus - Smart QR Generator
                         </label>
 
                         <textarea
-                            class="form-control"
                             name="sms_message"
+                            class="form-control"
                             placeholder="Your SMS message..."
                         >{{ form_data.get('sms_message', '') }}</textarea>
 
@@ -489,20 +527,20 @@ QR Nexus - Smart QR Generator
                 <div
                     id="whatsapp-section"
                     class="qr-section"
-                    style="display:none"
+                    style="display:none;"
                 >
 
                     <div class="form-group">
 
                         <label>
-                            WhatsApp number
+                            WhatsApp Number
                         </label>
 
                         <input
-                            class="form-control"
-                            type="text"
+                            type="tel"
                             name="whatsapp_phone"
-                            placeholder="+91 98765 43210"
+                            class="form-control"
+                            placeholder="919876543210"
                             value="{{ form_data.get('whatsapp_phone', '') }}"
                         >
 
@@ -512,13 +550,13 @@ QR Nexus - Smart QR Generator
                     <div class="form-group">
 
                         <label>
-                            Pre-filled message
+                            Message
                         </label>
 
                         <textarea
-                            class="form-control"
                             name="whatsapp_message"
-                            placeholder="Hello, I would like more information..."
+                            class="form-control"
+                            placeholder="WhatsApp message..."
                         >{{ form_data.get('whatsapp_message', '') }}</textarea>
 
                     </div>
@@ -532,7 +570,7 @@ QR Nexus - Smart QR Generator
                 <div
                     id="contact-section"
                     class="qr-section"
-                    style="display:none"
+                    style="display:none;"
                 >
 
                     <div class="two-column">
@@ -540,14 +578,14 @@ QR Nexus - Smart QR Generator
                         <div class="form-group">
 
                             <label>
-                                First name
+                                First Name
                             </label>
 
                             <input
-                                class="form-control"
                                 type="text"
                                 name="first_name"
-                                placeholder="First name"
+                                class="form-control"
+                                placeholder="Raju"
                                 value="{{ form_data.get('first_name', '') }}"
                             >
 
@@ -557,14 +595,14 @@ QR Nexus - Smart QR Generator
                         <div class="form-group">
 
                             <label>
-                                Last name
+                                Last Name
                             </label>
 
                             <input
-                                class="form-control"
                                 type="text"
                                 name="last_name"
-                                placeholder="Last name"
+                                class="form-control"
+                                placeholder="K"
                                 value="{{ form_data.get('last_name', '') }}"
                             >
 
@@ -576,54 +614,16 @@ QR Nexus - Smart QR Generator
                     <div class="form-group">
 
                         <label>
-                            Organization
+                            Phone
                         </label>
 
                         <input
+                            type="tel"
+                            name="contact_phone"
                             class="form-control"
-                            type="text"
-                            name="organization"
-                            placeholder="Company / College"
-                            value="{{ form_data.get('organization', '') }}"
+                            placeholder="+91 9876543210"
+                            value="{{ form_data.get('contact_phone', '') }}"
                         >
-
-                    </div>
-
-
-                    <div class="two-column">
-
-                        <div class="form-group">
-
-                            <label>
-                                Phone
-                            </label>
-
-                            <input
-                                class="form-control"
-                                type="text"
-                                name="contact_phone"
-                                placeholder="+91..."
-                                value="{{ form_data.get('contact_phone', '') }}"
-                            >
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label>
-                                Email
-                            </label>
-
-                            <input
-                                class="form-control"
-                                type="email"
-                                name="contact_email"
-                                placeholder="email@example.com"
-                                value="{{ form_data.get('contact_email', '') }}"
-                            >
-
-                        </div>
 
                     </div>
 
@@ -631,15 +631,15 @@ QR Nexus - Smart QR Generator
                     <div class="form-group">
 
                         <label>
-                            Website
+                            Email
                         </label>
 
                         <input
+                            type="email"
+                            name="contact_email"
                             class="form-control"
-                            type="text"
-                            name="website"
-                            placeholder="https://example.com"
-                            value="{{ form_data.get('website', '') }}"
+                            placeholder="example@email.com"
+                            value="{{ form_data.get('contact_email', '') }}"
                         >
 
                     </div>
@@ -648,33 +648,51 @@ QR Nexus - Smart QR Generator
 
 
 
+                {% if error %}
+
+                    <div class="alert alert-error">
+
+                        ⚠️ {{ error }}
+
+                    </div>
+
+                {% endif %}
+
+
+
                 <button
-                    id="generate-button"
                     type="submit"
+                    id="generate-button"
                     class="btn btn-primary generate-button"
                 >
+
                     ✨ Generate QR Code
+
                 </button>
 
 
             </form>
 
-        </section>
+        </div>
 
 
 
-        <!-- RIGHT PREVIEW -->
+        <!-- =====================================================
+             PREVIEW
+        ====================================================== -->
 
-        <section class="card preview-card">
+        <div class="card preview-card">
+
 
             <div class="section-heading">
 
                 <h2>
-                    Live Preview
+                    QR Preview
                 </h2>
 
                 <p>
-                    Your generated QR code appears here.
+                    Your generated QR code
+                    will appear here.
                 </p>
 
             </div>
@@ -687,32 +705,85 @@ QR Nexus - Smart QR Generator
 
                     <img
                         src="{{ qr_image }}"
-                        alt="Generated QR Code"
                         class="qr-image"
+                        alt="Generated QR Code"
                     >
 
-                    <a
-                        href="{{ qr_image }}"
-                        download
-                        class="btn btn-primary download-button"
-                    >
-                        ⬇ Download PNG
-                    </a>
+
+                    {% if dynamic %}
+
+                        <div
+                            style="
+                                margin-top:18px;
+                                width:100%;
+                                padding:14px;
+                                background:#eef0ff;
+                                border-radius:11px;
+                                text-align:left;
+                            "
+                        >
+
+                            <div
+                                style="
+                                    font-size:11px;
+                                    color:#777f90;
+                                    margin-bottom:5px;
+                                    font-weight:700;
+                                "
+                            >
+                                QR IDENTITY
+                            </div>
+
+
+                            <div
+                                style="
+                                    font-size:18px;
+                                    font-weight:800;
+                                    color:#5659e8;
+                                "
+                            >
+                                {{ dynamic_identity }}
+                            </div>
+
+                        </div>
+
+
+                        <a
+                            href="{{ url_for(
+                                'manage_qr',
+                                identity=dynamic_identity
+                            ) }}"
+                            class="btn btn-secondary download-button"
+                        >
+                            ⚙ Manage Dynamic QR
+                        </a>
+
+                    {% else %}
+
+                        <a
+                            href="{{ qr_image }}"
+                            download
+                            class="btn btn-primary download-button"
+                        >
+                            ⬇ Download QR Code
+                        </a>
+
+                    {% endif %}
 
 
                     {% if qr_content %}
 
-                    <div class="content-display">
+                        <div class="content-display">
 
-                        <strong>
-                            QR Content:
-                        </strong>
+                            <strong>
+                                Content:
+                            </strong>
 
-                        <br><br>
+                            <br><br>
 
-                        {{ qr_content }}
+                            {{ qr_content }}
 
-                    </div>
+                        </div>
 
                     {% endif %}
 
@@ -721,19 +792,19 @@ QR Nexus - Smart QR Generator
 
 
                     <div class="empty-icon">
-                        ▦
+                        ◇
                     </div>
 
 
                     <div class="empty-title">
-                        No QR code yet
+                        No QR Code Yet
                     </div>
 
 
                     <div class="empty-text">
-                        Enter your information and click
-                        <strong>Generate QR Code</strong>
-                        to create your QR.
+                        Select a QR type,
+                        enter your information,
+                        and generate your QR code.
                     </div>
 
 
@@ -742,15 +813,17 @@ QR Nexus - Smart QR Generator
 
             </div>
 
-        </section>
+        </div>
+
 
     </div>
 
 
+    <!-- =====================================================
+         FEATURES
+    ====================================================== -->
 
-    <!-- FEATURES -->
-
-    <section class="features">
+    <div class="features">
 
 
         <div class="card feature">
@@ -760,12 +833,12 @@ QR Nexus - Smart QR Generator
             </div>
 
             <h3>
-                Fast Generation
+                Dynamic QR
             </h3>
 
             <p>
-                QR codes are generated directly by
-                Python using the qrcode library.
+                Change the destination of a
+                QR code without reprinting it.
             </p>
 
         </div>
@@ -774,16 +847,16 @@ QR Nexus - Smart QR Generator
         <div class="card feature">
 
             <div class="feature-icon">
-                🔐
+                🆔
             </div>
 
             <h3>
-                Flexible Formats
+                QR Identity
             </h3>
 
             <p>
-                Create QR codes for URLs, Wi-Fi,
-                contacts, email, phone and more.
+                Every dynamic QR receives
+                its own unique identity.
             </p>
 
         </div>
@@ -792,22 +865,22 @@ QR Nexus - Smart QR Generator
         <div class="card feature">
 
             <div class="feature-icon">
-                🚀
+                💾
             </div>
 
             <h3>
-                Built for the Future
+                QR History
             </h3>
 
             <p>
-                QR Nexus will later support dynamic,
-                role-based and time-based smart QR codes.
+                Keep track of generated
+                QR codes using SQLite.
             </p>
 
         </div>
 
 
-    </section>
+    </div>
 
 
 </div>

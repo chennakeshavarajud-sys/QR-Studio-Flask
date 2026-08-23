@@ -1,83 +1,191 @@
 import os
-import re
 import uuid
 import qrcode
 
 
-def clean_phone(phone):
+def generate_qr(
+    form_data,
+    output_folder,
+    content_override=None
+):
     """
-    Keep only digits from a phone number.
-    Example:
-    +91 98765-43210 -> 919876543210
-    """
-    return re.sub(r"\D", "", phone or "")
+    Generate a QR image.
 
-
-def build_qr_content(data):
-    """
-    Convert form data into the correct QR-compatible format.
+    content_override is used for Dynamic QR.
     """
 
-    qr_type = data.get("qr_type", "text")
+    qr_type = form_data.get(
+        "qr_type",
+        "text"
+    )
+
+    if content_override:
+
+        content = content_override
+
+    else:
+
+        content = build_content(
+            form_data,
+            qr_type
+        )
+
+    if not content:
+
+        raise ValueError(
+            "Please provide content for the QR code."
+        )
+
+    os.makedirs(
+        output_folder,
+        exist_ok=True
+    )
+
+    filename = (
+        f"qr_"
+        f"{uuid.uuid4().hex[:12]}"
+        f".png"
+    )
+
+    filepath = os.path.join(
+        output_folder,
+        filename
+    )
+
+    qr = qrcode.QRCode(
+        version=None,
+        error_correction=qrcode.constants.ERROR_CORRECT_M,
+        box_size=10,
+        border=4
+    )
+
+    qr.add_data(content)
+
+    qr.make(
+        fit=True
+    )
+
+    image = qr.make_image(
+        fill_color="black",
+        back_color="white"
+    )
+
+    image.save(filepath)
+
+    return filename, content
+
+
+def build_content(
+    form_data,
+    qr_type
+):
+    """Build QR content based on QR type."""
 
     if qr_type == "text":
-        text = data.get("text", "").strip()
 
-        if not text:
-            raise ValueError("Please enter some text.")
+        return form_data.get(
+            "text",
+            ""
+        ).strip()
 
-        return text
 
-    elif qr_type == "url":
-        url = data.get("url", "").strip()
+    if qr_type == "url":
+
+        url = form_data.get(
+            "url",
+            ""
+        ).strip()
 
         if not url:
-            raise ValueError("Please enter a URL.")
 
-        if not url.startswith(("http://", "https://")):
+            raise ValueError(
+                "Please enter a website URL."
+            )
+
+        if not (
+            url.startswith("http://")
+            or
+            url.startswith("https://")
+        ):
+
             url = "https://" + url
 
         return url
 
-    elif qr_type == "email":
-        email = data.get("email", "").strip()
-        subject = data.get("subject", "").strip()
-        message = data.get("message", "").strip()
+
+    if qr_type == "email":
+
+        email = form_data.get(
+            "email",
+            ""
+        ).strip()
+
+        subject = form_data.get(
+            "email_subject",
+            ""
+        ).strip()
+
+        message = form_data.get(
+            "email_message",
+            ""
+        ).strip()
 
         if not email:
-            raise ValueError("Please enter an email address.")
 
-        content = f"mailto:{email}"
+            raise ValueError(
+                "Please enter an email address."
+            )
 
-        parameters = []
+        return (
+            f"mailto:{email}"
+            f"?subject={subject}"
+            f"&body={message}"
+        )
 
-        if subject:
-            parameters.append(f"subject={subject}")
 
-        if message:
-            parameters.append(f"body={message}")
+    if qr_type == "phone":
 
-        if parameters:
-            content += "?" + "&".join(parameters)
-
-        return content
-
-    elif qr_type == "phone":
-        phone = clean_phone(data.get("phone", ""))
+        phone = form_data.get(
+            "phone",
+            ""
+        ).strip()
 
         if not phone:
-            raise ValueError("Please enter a phone number.")
+
+            raise ValueError(
+                "Please enter a phone number."
+            )
 
         return f"tel:{phone}"
 
-    elif qr_type == "wifi":
-        ssid = data.get("ssid", "").strip()
-        password = data.get("password", "").strip()
-        security = data.get("security", "WPA").strip()
-        hidden = data.get("hidden", "false")
+
+    if qr_type == "wifi":
+
+        ssid = form_data.get(
+            "ssid",
+            ""
+        ).strip()
+
+        password = form_data.get(
+            "wifi_password",
+            ""
+        ).strip()
+
+        security = form_data.get(
+            "security",
+            "WPA"
+        )
+
+        hidden = form_data.get(
+            "hidden",
+            "false"
+        )
 
         if not ssid:
-            raise ValueError("Please enter the Wi-Fi network name.")
+
+            raise ValueError(
+                "Please enter Wi-Fi network name."
+            )
 
         return (
             f"WIFI:"
@@ -87,96 +195,90 @@ def build_qr_content(data):
             f"H:{hidden};;"
         )
 
-    elif qr_type == "sms":
-        phone = clean_phone(data.get("sms_phone", ""))
-        message = data.get("sms_message", "").strip()
+
+    if qr_type == "sms":
+
+        phone = form_data.get(
+            "sms_phone",
+            ""
+        ).strip()
+
+        message = form_data.get(
+            "sms_message",
+            ""
+        ).strip()
 
         if not phone:
-            raise ValueError("Please enter a phone number.")
 
-        return f"SMSTO:{phone}:{message}"
+            raise ValueError(
+                "Please enter a phone number."
+            )
 
-    elif qr_type == "whatsapp":
-        phone = clean_phone(data.get("whatsapp_phone", ""))
-        message = data.get("whatsapp_message", "").strip()
+        return (
+            f"SMSTO:"
+            f"{phone}:"
+            f"{message}"
+        )
+
+
+    if qr_type == "whatsapp":
+
+        phone = form_data.get(
+            "whatsapp_phone",
+            ""
+        ).strip()
+
+        message = form_data.get(
+            "whatsapp_message",
+            ""
+        ).strip()
 
         if not phone:
-            raise ValueError("Please enter a WhatsApp number.")
 
-        content = f"https://wa.me/{phone}"
+            raise ValueError(
+                "Please enter a WhatsApp number."
+            )
 
-        if message:
-            content += "?text=" + message.replace(" ", "%20")
-
-        return content
-
-    elif qr_type == "contact":
-        first_name = data.get("first_name", "").strip()
-        last_name = data.get("last_name", "").strip()
-        organization = data.get("organization", "").strip()
-        phone = clean_phone(data.get("contact_phone", ""))
-        email = data.get("contact_email", "").strip()
-        website = data.get("website", "").strip()
-
-        if not first_name and not last_name:
-            raise ValueError("Please enter at least a first or last name.")
-
-        full_name = f"{first_name} {last_name}".strip()
-
-        vcard = [
-            "BEGIN:VCARD",
-            "VERSION:3.0",
-            f"N:{last_name};{first_name};;;",
-            f"FN:{full_name}",
-        ]
-
-        if organization:
-            vcard.append(f"ORG:{organization}")
-
-        if phone:
-            vcard.append(f"TEL:{phone}")
-
-        if email:
-            vcard.append(f"EMAIL:{email}")
-
-        if website:
-            vcard.append(f"URL:{website}")
-
-        vcard.append("END:VCARD")
-
-        return "\n".join(vcard)
-
-    else:
-        raise ValueError("Invalid QR type selected.")
+        return (
+            "https://wa.me/"
+            f"{phone}"
+            f"?text={message}"
+        )
 
 
-def generate_qr(data, output_folder):
-    """
-    Build QR content and generate a PNG image.
-    """
+    if qr_type == "contact":
 
-    content = build_qr_content(data)
+        first_name = form_data.get(
+            "first_name",
+            ""
+        ).strip()
 
-    qr = qrcode.QRCode(
-        version=None,
-        error_correction=qrcode.constants.ERROR_CORRECT_M,
-        box_size=10,
-        border=4,
+        last_name = form_data.get(
+            "last_name",
+            ""
+        ).strip()
+
+        phone = form_data.get(
+            "contact_phone",
+            ""
+        ).strip()
+
+        email = form_data.get(
+            "contact_email",
+            ""
+        ).strip()
+
+        return (
+            "BEGIN:VCARD\n"
+            "VERSION:3.0\n"
+            f"N:{last_name};{first_name}\n"
+            f"FN:{first_name} {last_name}\n"
+            f"TEL:{phone}\n"
+            f"EMAIL:{email}\n"
+            "END:VCARD"
+        )
+
+
+    raise ValueError(
+        "Unsupported QR type."
     )
-
-    qr.add_data(content)
-    qr.make(fit=True)
-
-    image = qr.make_image(
-        fill_color="black",
-        back_color="white"
-    )
-
-    os.makedirs(output_folder, exist_ok=True)
-
-    filename = f"qr_{uuid.uuid4().hex}.png"
-    filepath = os.path.join(output_folder, filename)
-
-    image.save(filepath)
-
-    return filename, content

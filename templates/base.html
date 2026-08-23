@@ -1456,48 +1456,21 @@
     <!-- =========================================================
          NAVBAR
     ========================================================= -->
+<nav>
 
-    <nav class="navbar">
+    <a href="{{ url_for('home') }}">
+        🏠 Home
+    </a>
 
-        <a
-            href="{{ url_for('home') }}"
-            class="logo"
-        >
+    <a href="{{ url_for('history') }}">
+        🕘 History
+    </a>
 
-            <span class="logo-icon">
-                QR
-            </span>
+    <a href="{{ url_for('about') }}">
+        ℹ️ About
+    </a>
 
-            QR Nexus
-
-        </a>
-
-
-        <div class="nav-links">
-
-            <a
-                href="{{ url_for('home') }}"
-            >
-                Generator
-            </a>
-
-
-            <a
-                href="{{ url_for('history') }}"
-            >
-                History
-            </a>
-
-
-            <a
-                href="{{ url_for('about') }}"
-            >
-                About
-            </a>
-
-        </div>
-
-    </nav>
+</nav>
 
 
 

@@ -18,15 +18,15 @@ QR Nexus - History
         </h1>
 
         <p>
-            View and manage all QR codes generated
-            using QR Nexus.
+            View and manage all QR codes
+            generated using QR Nexus.
         </p>
 
     </div>
 
 
 
-    <!-- SEARCH + CLEAR -->
+    <!-- SEARCH -->
 
     <div class="card history-toolbar">
 
@@ -41,9 +41,10 @@ QR Nexus - History
                 type="search"
                 name="search"
                 class="search-input"
-                placeholder="Search by name, type or content..."
+                placeholder="Search QR codes..."
                 value="{{ search }}"
             >
+
 
             <button
                 type="submit"
@@ -53,7 +54,6 @@ QR Nexus - History
             </button>
 
         </form>
-
 
 
         {% if qr_codes %}
@@ -80,8 +80,6 @@ QR Nexus - History
 
 
 
-    <!-- RESULTS -->
-
     {% if qr_codes %}
 
 
@@ -94,6 +92,8 @@ QR Nexus - History
                 <div class="card history-card">
 
 
+                    <!-- IMAGE -->
+
                     <div class="history-image-wrapper">
 
                         <img
@@ -101,12 +101,15 @@ QR Nexus - History
                                 'static',
                                 filename='generated_qr/' + qr['filename']
                             ) }}"
-                            alt="QR Code"
                             class="history-image"
+                            alt="QR Code"
                         >
 
                     </div>
 
+
+
+                    <!-- TYPE -->
 
                     <div class="history-type">
 
@@ -115,12 +118,18 @@ QR Nexus - History
                     </div>
 
 
+
+                    <!-- LABEL -->
+
                     <div class="history-label">
 
                         {{ qr['label'] }}
 
                     </div>
 
+
+
+                    <!-- DATE -->
 
                     <div class="history-date">
 
@@ -130,12 +139,81 @@ QR Nexus - History
                     </div>
 
 
-                    <div class="history-content">
 
-                        {{ qr['content'] }}
+                    <!-- DYNAMIC INFORMATION -->
 
-                    </div>
+                    {% if qr['dynamic_identity'] %}
 
+                        <div
+                            style="
+                                background:#eeeeff;
+                                border-radius:10px;
+                                padding:12px;
+                                margin-bottom:12px;
+                            "
+                        >
+
+                            <div
+                                style="
+                                    font-size:10px;
+                                    color:#777f90;
+                                    font-weight:800;
+                                    margin-bottom:4px;
+                                "
+                            >
+                                DYNAMIC QR
+                            </div>
+
+
+                            <div
+                                style="
+                                    color:#5659e8;
+                                    font-size:15px;
+                                    font-weight:800;
+                                "
+                            >
+                                {{ qr['dynamic_identity'] }}
+                            </div>
+
+
+                            <div
+                                style="
+                                    margin-top:5px;
+                                    font-size:11px;
+                                    color:#7b8494;
+                                "
+                            >
+                                Scans:
+                                {{ qr['dynamic_scan_count'] or 0 }}
+                                |
+                                {{ qr['dynamic_status'] }}
+                            </div>
+
+                        </div>
+
+
+                        <div class="history-content">
+
+                            {{ qr['dynamic_destination'] }}
+
+                        </div>
+
+
+                    {% else %}
+
+
+                        <div class="history-content">
+
+                            {{ qr['content'] }}
+
+                        </div>
+
+
+                    {% endif %}
+
+
+
+                    <!-- ACTIONS -->
 
                     <div class="history-actions">
 
@@ -151,24 +229,35 @@ QR Nexus - History
                         </a>
 
 
+                        {% if qr['dynamic_identity'] %}
+
+                            <a
+                                href="{{ url_for(
+                                    'manage_qr',
+                                    identity=qr['dynamic_identity']
+                                ) }}"
+                                class="btn btn-secondary"
+                            >
+                                ⚙ Manage
+                            </a>
+
+                        {% endif %}
+
+
                         <form
                             action="{{ url_for(
                                 'delete',
                                 qr_id=qr['id']
                             ) }}"
                             method="POST"
-                            style="flex:1;"
-                            onsubmit="
-                                return confirmDelete();
-                            "
+                            onsubmit="return confirmDelete();"
                         >
 
                             <button
                                 type="submit"
                                 class="btn btn-danger"
-                                style="width:100%;"
                             >
-                                🗑 Delete
+                                🗑
                             </button>
 
                         </form>
@@ -204,18 +293,18 @@ QR Nexus - History
                     No results found
                 </h2>
 
+
                 <p>
-                    Nothing matched:
-                    <strong>
-                        {{ search }}
-                    </strong>
+                    Nothing matched
+                    "{{ search }}".
                 </p>
+
 
                 <a
                     href="{{ url_for('history') }}"
                     class="btn btn-primary"
                 >
-                    View All QR Codes
+                    View All
                 </a>
 
             {% else %}
@@ -224,10 +313,12 @@ QR Nexus - History
                     No QR codes yet
                 </h2>
 
+
                 <p>
                     Generate your first QR code
                     and it will appear here.
                 </p>
+
 
                 <a
                     href="{{ url_for('home') }}"

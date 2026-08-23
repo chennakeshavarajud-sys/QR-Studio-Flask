@@ -1,0 +1,921 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+QR Nexus - Analytics Dashboard
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container">
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <div class="page-header">
+
+        <div>
+
+            <div
+                style="
+                    display:inline-flex;
+                    padding:7px 12px;
+                    border-radius:30px;
+                    background:#eeeeff;
+                    color:#5659e8;
+                    font-size:11px;
+                    font-weight:800;
+                    margin-bottom:12px;
+                "
+            >
+                📊 QR ANALYTICS
+            </div>
+
+
+            <h1>
+                {{ qr['identity'] }}
+            </h1>
+
+
+            <p>
+                Manage your dynamic QR and
+                monitor its scan activity.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         TOP STATISTICS
+    ====================================================== -->
+
+    <div
+        style="
+            display:grid;
+            grid-template-columns:
+                repeat(4, 1fr);
+            gap:16px;
+            max-width:1100px;
+            margin:0 auto 22px;
+        "
+        class="analytics-stats"
+    >
+
+
+        <!-- TOTAL -->
+
+        <div
+            class="card"
+            style="
+                padding:22px;
+            "
+        >
+
+            <div
+                style="
+                    font-size:11px;
+                    font-weight:800;
+                    color:#858d9d;
+                "
+            >
+                TOTAL SCANS
+            </div>
+
+
+            <div
+                style="
+                    font-size:31px;
+                    font-weight:850;
+                    margin-top:9px;
+                "
+            >
+                {{ total_scans }}
+            </div>
+
+
+            <div
+                style="
+                    color:#7c8495;
+                    font-size:11px;
+                    margin-top:4px;
+                "
+            >
+                All time
+            </div>
+
+        </div>
+
+
+
+        <!-- TODAY -->
+
+        <div
+            class="card"
+            style="
+                padding:22px;
+            "
+        >
+
+            <div
+                style="
+                    font-size:11px;
+                    font-weight:800;
+                    color:#858d9d;
+                "
+            >
+                TODAY
+            </div>
+
+
+            <div
+                style="
+                    font-size:31px;
+                    font-weight:850;
+                    margin-top:9px;
+                "
+            >
+                {{ today_scans }}
+            </div>
+
+
+            <div
+                style="
+                    color:#7c8495;
+                    font-size:11px;
+                    margin-top:4px;
+                "
+            >
+                Today's scans
+            </div>
+
+        </div>
+
+
+
+        <!-- STATUS -->
+
+        <div
+            class="card"
+            style="
+                padding:22px;
+            "
+        >
+
+            <div
+                style="
+                    font-size:11px;
+                    font-weight:800;
+                    color:#858d9d;
+                "
+            >
+                STATUS
+            </div>
+
+
+            <div
+                style="
+                    font-size:20px;
+                    font-weight:850;
+                    margin-top:14px;
+                "
+            >
+                {{ qr['status']|upper }}
+            </div>
+
+
+            <div
+                style="
+                    color:#7c8495;
+                    font-size:11px;
+                    margin-top:4px;
+                "
+            >
+                Current state
+            </div>
+
+        </div>
+
+
+
+        <!-- TYPE -->
+
+        <div
+            class="card"
+            style="
+                padding:22px;
+            "
+        >
+
+            <div
+                style="
+                    font-size:11px;
+                    font-weight:800;
+                    color:#858d9d;
+                "
+            >
+                QR TYPE
+            </div>
+
+
+            <div
+                style="
+                    font-size:20px;
+                    font-weight:850;
+                    margin-top:14px;
+                    text-transform:uppercase;
+                "
+            >
+                {{ qr['qr_type'] }}
+            </div>
+
+
+            <div
+                style="
+                    color:#7c8495;
+                    font-size:11px;
+                    margin-top:4px;
+                "
+            >
+                QR category
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <div
+        style="
+            display:grid;
+            grid-template-columns:
+                minmax(270px, 350px)
+                minmax(0, 1fr);
+            gap:20px;
+            max-width:1100px;
+            margin:auto;
+        "
+        class="dashboard-grid"
+    >
+
+
+        <!-- =================================================
+             LEFT COLUMN
+        ================================================== -->
+
+        <div>
+
+
+            <!-- QR PREVIEW -->
+
+            <div
+                class="card"
+                style="
+                    padding:25px;
+                    text-align:center;
+                    margin-bottom:20px;
+                "
+            >
+
+                <h3
+                    style="
+                        margin-bottom:18px;
+                    "
+                >
+                    QR Preview
+                </h3>
+
+
+                <div
+                    style="
+                        padding:20px;
+                        background:#fafbfc;
+                        border:1px solid #eceef3;
+                        border-radius:15px;
+                    "
+                >
+
+                    <img
+                        src="{{ url_for(
+                            'static',
+                            filename='generated_qr/' + qr['filename']
+                        ) }}"
+                        alt="QR Code"
+                        style="
+                            width:210px;
+                            max-width:100%;
+                        "
+                    >
+
+                </div>
+
+
+                <a
+                    href="{{ url_for(
+                        'download',
+                        filename=qr['filename']
+                    ) }}"
+                    class="btn btn-primary"
+                    style="
+                        width:100%;
+                        margin-top:16px;
+                    "
+                >
+                    ⬇ Download QR
+                </a>
+
+            </div>
+
+
+
+            <!-- QR ID -->
+
+            <div
+                class="card"
+                style="
+                    padding:22px;
+                    margin-bottom:20px;
+                "
+            >
+
+                <div
+                    style="
+                        font-size:10px;
+                        font-weight:800;
+                        color:#858d9d;
+                    "
+                >
+                    QR IDENTITY
+                </div>
+
+
+                <div
+                    style="
+                        color:#5659e8;
+                        font-size:24px;
+                        font-weight:850;
+                        margin-top:7px;
+                    "
+                >
+                    {{ qr['identity'] }}
+                </div>
+
+            </div>
+
+
+
+            <!-- DYNAMIC URL -->
+
+            <div
+                class="card"
+                style="
+                    padding:22px;
+                "
+            >
+
+                <h3
+                    style="
+                        margin-bottom:8px;
+                    "
+                >
+                    🔗 Dynamic URL
+                </h3>
+
+
+                <div
+                    id="dynamic-url"
+                    style="
+                        background:#f5f5ff;
+                        border-radius:10px;
+                        padding:13px;
+                        color:#5659e8;
+                        font-size:12px;
+                        word-break:break-all;
+                        line-height:1.5;
+                    "
+                >
+                    {{ dynamic_url }}
+                </div>
+
+
+                <button
+                    onclick="copyURL()"
+                    class="btn btn-secondary"
+                    style="
+                        margin-top:12px;
+                        width:100%;
+                    "
+                >
+                    📋 Copy URL
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             RIGHT COLUMN
+        ================================================== -->
+
+        <div>
+
+
+            <!-- DESTINATION -->
+
+            <div
+                class="card"
+                style="
+                    padding:25px;
+                    margin-bottom:20px;
+                "
+            >
+
+                <h2
+                    style="
+                        margin-bottom:5px;
+                    "
+                >
+                    🔄 Destination
+                </h2>
+
+
+                <p
+                    style="
+                        color:#7c8495;
+                        font-size:13px;
+                        margin-bottom:18px;
+                    "
+                >
+                    Change the destination without
+                    changing the QR image.
+                </p>
+
+
+                <form
+                    method="POST"
+                    action="{{ url_for(
+                        'manage_qr',
+                        identity=qr['identity']
+                    ) }}"
+                >
+
+                    <input
+                        type="hidden"
+                        name="action"
+                        value="update"
+                    >
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Current Destination
+                        </label>
+
+
+                        <input
+                            type="url"
+                            name="destination"
+                            class="form-control"
+                            value="{{ qr['destination'] }}"
+                            required
+                        >
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                    >
+                        🔄 Update Destination
+                    </button>
+
+                </form>
+
+            </div>
+            
+
+
+
+            <!-- =================================================
+                 DEVICE STATISTICS
+            ================================================== -->
+
+            <div
+                class="card"
+                style="
+                    padding:25px;
+                    margin-bottom:20px;
+                "
+            >
+
+                <h2
+                    style="
+                        margin-bottom:18px;
+                    "
+                >
+                    📱 Devices
+                </h2>
+
+
+                {% if device_statistics %}
+
+
+                    {% for item in device_statistics %}
+
+                        <div
+                            style="
+                                display:flex;
+                                justify-content:space-between;
+                                padding:11px 0;
+                                border-bottom:1px solid #f0f1f4;
+                            "
+                        >
+
+                            <span>
+                                {% if item['device_type'] == 'Mobile' %}
+                                    📱
+                                {% elif item['device_type'] == 'Desktop' %}
+                                    💻
+                                {% else %}
+                                    📟
+                                {% endif %}
+
+                                {{ item['device_type'] }}
+                            </span>
+
+
+                            <strong>
+                                {{ item['total'] }}
+                            </strong>
+
+                        </div>
+
+                    {% endfor %}
+
+
+                {% else %}
+
+                    <p
+                        style="
+                            color:#858d9d;
+                            font-size:13px;
+                        "
+                    >
+                        No scan data yet.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+
+
+            <!-- =================================================
+                 BROWSER STATISTICS
+            ================================================== -->
+
+            <div
+                class="card"
+                style="
+                    padding:25px;
+                    margin-bottom:20px;
+                "
+            >
+
+                <h2
+                    style="
+                        margin-bottom:18px;
+                    "
+                >
+                    🌐 Browsers
+                </h2>
+
+
+                {% if browser_statistics %}
+
+
+                    {% for item in browser_statistics %}
+
+                        <div
+                            style="
+                                display:flex;
+                                justify-content:space-between;
+                                padding:11px 0;
+                                border-bottom:1px solid #f0f1f4;
+                            "
+                        >
+
+                            <span>
+                                {{ item['browser'] }}
+                            </span>
+
+
+                            <strong>
+                                {{ item['total'] }}
+                            </strong>
+
+                        </div>
+
+                    {% endfor %}
+
+
+                {% else %}
+
+                    <p
+                        style="
+                            color:#858d9d;
+                            font-size:13px;
+                        "
+                    >
+                        No browser data yet.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+
+
+            <!-- =================================================
+                 RECENT SCANS
+            ================================================== -->
+
+            <div
+                class="card"
+                style="
+                    padding:25px;
+                    margin-bottom:20px;
+                "
+            >
+
+                <h2
+                    style="
+                        margin-bottom:18px;
+                    "
+                >
+                    🕘 Recent Scans
+                </h2>
+
+
+                {% if recent_scans %}
+
+
+                    {% for scan in recent_scans %}
+
+                        <div
+                            style="
+                                padding:14px 0;
+                                border-bottom:
+                                    1px solid #f0f1f4;
+                            "
+                        >
+
+                            <div
+                                style="
+                                    display:flex;
+                                    justify-content:
+                                        space-between;
+                                    gap:10px;
+                                    flex-wrap:wrap;
+                                "
+                            >
+
+                                <strong
+                                    style="
+                                        font-size:13px;
+                                    "
+                                >
+                                    {% if scan['device_type'] == 'Mobile' %}
+                                        📱
+                                    {% elif scan['device_type'] == 'Desktop' %}
+                                        💻
+                                    {% else %}
+                                        📟
+                                    {% endif %}
+
+                                    {{ scan['device_type'] }}
+                                </strong>
+
+
+                                <span
+                                    style="
+                                        color:#858d9d;
+                                        font-size:11px;
+                                    "
+                                >
+                                    {{ scan['scanned_at'] }}
+                                </span>
+
+                            </div>
+
+
+                            <div
+                                style="
+                                    color:#858d9d;
+                                    font-size:11px;
+                                    margin-top:6px;
+                                "
+                            >
+                                {{ scan['browser'] }}
+                                ·
+                                {{ scan['operating_system'] }}
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+
+                {% else %}
+
+                    <div
+                        style="
+                            text-align:center;
+                            padding:25px;
+                            color:#858d9d;
+                        "
+                    >
+                        No scans recorded yet.
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+
+            <!-- =================================================
+                 STATUS
+            ================================================== -->
+
+            <div
+                class="card"
+                style="
+                    padding:25px;
+                "
+            >
+
+                <h2
+                    style="
+                        margin-bottom:7px;
+                    "
+                >
+                    ⚙ QR Status
+                </h2>
+
+
+                <p
+                    style="
+                        color:#7c8495;
+                        font-size:13px;
+                        line-height:1.6;
+                        margin-bottom:18px;
+                    "
+                >
+                    Pause this QR without deleting
+                    its identity or analytics.
+                </p>
+
+
+                <form
+                    method="POST"
+                    action="{{ url_for(
+                        'manage_qr',
+                        identity=qr['identity']
+                    ) }}"
+                >
+
+                    <input
+                        type="hidden"
+                        name="action"
+                        value="toggle"
+                    >
+
+
+                    {% if qr['status'] == 'active' %}
+
+                        <button
+                            type="submit"
+                            class="btn btn-danger"
+                        >
+                            ⏸ Pause QR
+                        </button>
+
+                    {% else %}
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                        >
+                            ▶ Activate QR
+                        </button>
+
+                    {% endif %}
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================== -->
+
+<script>
+
+function copyURL() {
+
+    const url =
+        document
+        .getElementById(
+            "dynamic-url"
+        )
+        .innerText
+        .trim();
+
+
+    navigator.clipboard
+        .writeText(url)
+        .then(function () {
+
+            alert(
+                "✅ Dynamic QR URL copied!"
+            );
+
+        })
+        .catch(function () {
+
+            alert(
+                "Unable to copy URL."
+            );
+
+        });
+
+}
+
+</script>
+
+
+
+<!-- =========================================================
+     RESPONSIVE DESIGN
+========================================================== -->
+
+<style>
+
+@media (max-width: 900px) {
+
+    .analytics-stats {
+
+        grid-template-columns:
+            repeat(2, 1fr) !important;
+
+    }
+
+
+    .dashboard-grid {
+
+        grid-template-columns:
+            1fr !important;
+
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .analytics-stats {
+
+        grid-template-columns:
+            1fr !important;
+
+    }
+
+}
+
+</style>
+
+
+{% endblock %}
